@@ -1,304 +1,167 @@
 <!doctype html>
-<html lang="en" data-light="day">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Selected works by Ranya Alkhleef — an exhibition of software engineering, healthcare technology, and research.">
-<meta name="theme-color" content="#f3efe6">
-<title>Ranya Alkhleef | The Studio</title>
+<meta name="description" content="Ranya Alkhleef — software engineer exploring healthcare technology, cardiovascular research, and data-driven systems.">
+<meta name="theme-color" content="#f6f4ef">
+<title>Ranya Alkhleef — Portfolio</title>
 <style>
-:root{--wall:#f3efe6;--paper:#fbf8f1;--surface:#e8e1d4;--ink:#322c26;--soft:#766b5e;--line:#cfc6b7;--accent:#8f3e2c;--tag:#e8ded0;--frame:#5b3e30;--shadow:0 16px 24px #372d251b;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
-:root[data-light=night]{--wall:#25221e;--paper:#312c26;--surface:#3c352d;--ink:#f3e9d6;--soft:#c0b6a4;--line:#554b40;--accent:#efa98a;--tag:#45392f;--frame:#674d3c;--shadow:0 16px 24px #0006}
+:root{--paper:#f8f7f3;--ink:#242a27;--muted:#626a63;--line:#d9ddd4;--green:#284e3f;--mint:#e4ece2;--coral:#b65e49;--white:#fff;--max:1120px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--wall);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;transition:background .35s,color .35s}
-body:before{content:"";position:fixed;z-index:-1;inset:0;background-image:radial-gradient(#685c4918 .5px,transparent .5px);background-size:5px 5px;pointer-events:none}
-button,a{-webkit-tap-highlight-color:transparent}
-button{font:inherit;cursor:pointer;color:inherit}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-a:hover{color:var(--accent)}
-button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-button:disabled{opacity:.5;cursor:not-allowed}
+a:hover{color:var(--coral)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #b65e49;outline-offset:5px}
+.wrap{width:min(var(--max),calc(100% - 80px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(248,247,243,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{height:77px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.wordmark{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.mark{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--green);border-radius:50%;color:var(--green);font-family:Georgia,serif;font-size:14px;font-weight:400}
+.navlinks{display:flex;gap:30px;align-items:center;font-size:13px;font-weight:550;color:var(--muted)}
+.navlinks a:last-child{color:var(--green);font-weight:700}
+section{scroll-margin-top:100px}
+.hero{padding:104px 0 82px;display:grid;grid-template-columns:1.6fr .85fr;align-items:center;gap:72px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:700;display:flex;align-items:center;gap:9px;margin:0 0 21px}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral)}
 h1,h2,h3,p{margin:0}
-h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.045em;line-height:1.06}
-h2{font-size:clamp(36px,4.8vw,61px)}
-.wrap{width:min(1190px,calc(100% - 92px));margin:auto}
-header{position:sticky;top:0;background:var(--wall);z-index:20;border-bottom:1px solid var(--line)}
-nav{height:76px;display:flex;justify-content:space-between;align-items:center;gap:26px}
-.brand{display:flex;gap:12px;align-items:center;white-space:nowrap}
-.brand-mark{width:35px;height:35px;display:grid;place-items:center;font:italic 22px var(--serif);border:1px solid var(--ink);border-radius:50%}
-.brand-text{font:700 13px var(--sans);line-height:1.2;letter-spacing:.025em}
-.brand-text small{font:10px var(--sans);color:var(--soft);letter-spacing:.18em;text-transform:uppercase;display:block;margin-top:3px}
-.nav-items{display:flex;align-items:center;gap:31px;font-size:12px;font-weight:600}
-.nav-items a.active{color:var(--accent)}
-.light-switch{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:none;padding:8px 12px;border-radius:50px;font-size:12px;white-space:nowrap}
-.light-switch:hover{border-color:var(--accent)}
-.moon{font-size:17px;line-height:1}
-.hero{min-height:620px;padding:72px 0 70px;display:grid;grid-template-columns:1fr 1.12fr;gap:54px;align-items:center}
-.overline{font:700 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:19px}
-.hero h1{font-size:clamp(60px,7.9vw,116px);margin:0 0 22px;line-height:.95}
-.hero h1 em{font-weight:400;color:var(--accent);letter-spacing:-.07em}
-.hero-intro{font-size:17px;line-height:1.75;color:var(--soft);max-width:490px}
-.hero .intro-name{color:var(--ink);font-weight:700}
-.action-row{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:29px}
-.primary,.secondary{min-height:45px;display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:12px 18px;border:1px solid var(--ink);font-size:12px;font-weight:700;letter-spacing:.025em}
-.primary{background:var(--ink);color:var(--wall)}.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--wall)}
-.secondary{background:none;border-color:var(--line)}.secondary:hover{border-color:var(--accent);color:var(--accent)}
-.hero-note{display:flex;gap:10px;margin-top:34px;align-items:center;color:var(--soft);font-size:11px}
-.hero-note:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.feature-stage{position:relative;padding:24px 0 0}
-.feature-stage:before{content:"";position:absolute;z-index:-1;inset:-24px -12px 25%;background:radial-gradient(ellipse at 50% 0%,#faf6df55,transparent 68%);pointer-events:none}
-.frame{background:var(--frame);border:1px solid #402f24;box-shadow:var(--shadow);padding:9px;position:relative;transition:transform .25s,box-shadow .25s}
-.frame:after{content:"";position:absolute;inset:4px;border:1px solid #bd9f7755;pointer-events:none}
-.mat{background:#f7f1e3;padding:24px;box-shadow:inset 0 1px 5px #453b2522}
-.art{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#2d3231}
-.feature-art{cursor:pointer;width:100%;border:0;text-align:left;padding:0;background:none}
-.feature-art:hover .frame{transform:translateY(-4px);box-shadow:0 23px 36px #30221927}
-.caption{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;margin:25px 3px 0}
-.caption h2{font-size:27px;line-height:1.08;letter-spacing:-.045em}
-.caption p{font-size:11px;color:var(--soft);margin-top:6px}
-.caption .eyebrow{display:block;color:var(--accent);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:7px}
-.carousel-controls{display:flex;align-items:center;gap:8px}
-.arrow-btn{background:transparent;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);font-size:18px;border-radius:50%}
-.arrow-btn:hover{background:var(--ink);color:var(--wall);border-color:var(--ink)}
-.counter{font-size:11px;color:var(--soft);font-variant-numeric:tabular-nums;font-weight:600}
-section{scroll-margin-top:95px}
-.section{border-top:1px solid var(--line);padding:52px 0 70px}
-.section-heading{display:flex;justify-content:space-between;gap:26px;align-items:end;margin-bottom:30px}
-.section-heading .overline{margin-bottom:13px}
-.section-heading p:not(.overline){color:var(--soft);font-size:14px;max-width:375px}
-.gallery-tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 29px;align-items:center}
-.filter{border:1px solid var(--line);padding:8px 14px;background:none;font-size:11px;font-weight:600}
-.filter[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
-.filter:hover{border-color:var(--accent)}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
-.exhibit{display:flex;flex-direction:column;gap:16px;min-width:0}
-.exhibit[hidden]{display:none}
-.exhibit .frame{padding:7px;box-shadow:0 9px 16px #3c2b221a}
-.exhibit .mat{padding:15px}
-.art-button{display:block;border:0;padding:0;background:none;width:100%;text-align:left}
-.art-button:hover .frame,.art-button:focus-visible .frame{transform:translateY(-4px);box-shadow:0 16px 28px #3c2b2230}
-.exhibit-label{padding:17px;border:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;min-height:210px;flex:1}
-.exhibit-label .category{font:700 10px var(--sans);color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
-.exhibit-label h3{font:400 24px/1.12 var(--serif);margin-bottom:8px;letter-spacing:-.045em}
-.exhibit-label p{font-size:13px;color:var(--soft);line-height:1.55;margin-bottom:14px}
-.text-link{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;color:var(--accent);font-size:12px;font-weight:700}
-.text-link:hover{text-decoration:underline;text-underline-offset:4px}
-.exhibit-label .text-link{margin-top:auto;align-self:start}
-.gallery-footer{margin-top:24px;display:flex;justify-content:space-between;gap:20px;align-items:center;color:var(--soft);font-size:12px}
-.about-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:75px;align-items:start}
-.curator-copy h2{margin:0 0 23px;font-size:clamp(40px,5.2vw,72px)}
-.curator-copy p:not(.overline){color:var(--soft);font-size:17px;line-height:1.8;margin-bottom:18px}
-.signature{font:italic 34px var(--serif);color:var(--accent);margin-top:23px}
-.index-title{font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 12px}
-.timeline{border-top:1px solid var(--line)}
-.milestone{border-bottom:1px solid var(--line)}
-.milestone summary{cursor:pointer;display:grid;grid-template-columns:83px 1fr auto;gap:15px;align-items:start;list-style:none;padding:19px 0;font-weight:700;font-size:14px}
-.milestone summary::-webkit-details-marker{display:none}
-.milestone summary .date{color:var(--soft);font-size:11px;font-weight:500;padding-top:2px}
-.milestone summary:after{content:"+";font-size:20px;line-height:1;color:var(--accent);font-weight:400}
-.milestone[open] summary:after{content:"−"}
-.milestone p{padding:0 10px 20px 98px;color:var(--soft);font-size:13px;line-height:1.65}
-.interests{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.interest{border-top:1px solid var(--ink);padding-top:14px}
-.interest h3{font-size:25px;margin-bottom:9px}
-.interest p{color:var(--soft);font-size:14px}
-.contact-section{background:var(--ink);color:var(--wall);padding:49px 0}
-.contact-section .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.contact-section h2{margin-bottom:10px}
-.contact-section p{opacity:.8}
-.contact-actions{display:flex;gap:10px;flex-wrap:wrap}
-.contact-actions a{display:inline-flex;min-height:44px;gap:22px;padding:12px 16px;align-items:center;justify-content:center;border:1px solid var(--wall);font-size:12px;font-weight:700}
-.contact-actions a:hover{background:var(--wall);color:var(--ink)}
-footer{padding:22px 0;color:var(--soft);font-size:11px}
-footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-dialog{width:min(1010px,calc(100% - 36px));max-height:calc(100% - 42px);margin:auto;border:1px solid var(--line);box-shadow:0 25px 70px #16100b60;background:var(--paper);color:var(--ink);padding:0;overflow:auto}
-dialog::backdrop{background:#241e19a9;backdrop-filter:blur(5px)}
-.dialog-header{padding:17px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--paper);position:sticky;top:0;z-index:2}
-.dialog-header .overline{margin:0}
-.close{border:1px solid var(--line);background:none;font-size:20px;min-width:35px;min-height:35px;line-height:1}
-.close:hover{color:var(--accent);border-color:var(--accent)}
-.dialog-inner{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:28px 30px 30px;align-items:start}
-.dialog-art-wrap{position:sticky;top:84px}
-.dialog-art-wrap .mat{padding:17px}
-.dialog-art-wrap .caption-note{font-size:11px;color:var(--soft);margin-top:15px;line-height:1.5}
-.dialog-content h2{font-size:clamp(32px,4vw,49px);margin:0 0 13px}
-.dialog-content .category{font:700 10px var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-.dialog-content .summary{font-size:14px;color:var(--soft);margin-bottom:20px}
-.dialog-tabs{display:flex;border-bottom:1px solid var(--line);gap:21px}
-.dialog-tab{font-size:12px;font-weight:700;white-space:nowrap;background:none;border:0;padding:9px 0;border-bottom:2px solid transparent;color:var(--soft)}
-.dialog-tab[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
-.panel{padding-top:20px;min-height:174px}
-.panel h3{font:400 22px var(--serif);margin-bottom:8px}
-.panel p{font-size:13px;color:var(--soft);line-height:1.7;margin-bottom:10px}
-.step-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.step{background:none;border:1px solid var(--line);font-size:11px;font-weight:650;padding:7px 10px}
-.step[aria-pressed=true]{color:var(--paper);background:var(--accent);border-color:var(--accent)}
-.step-detail{background:var(--surface);padding:13px;border-left:2px solid var(--accent)}
-.step-detail h3{font-size:18px}
-.step-detail p{margin:0}
-.tech-list{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
-.tech-list span{background:var(--tag);padding:6px 9px;font-size:11px}
-.link-row{display:flex;flex-wrap:wrap;gap:18px;border-top:1px solid var(--line);margin-top:22px;padding-top:15px}
-.dialog-footer{border-top:1px solid var(--line);padding:15px 24px;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.dialog-footer button{display:flex;align-items:center;gap:8px;border:0;background:none;font-size:12px;font-weight:700}
-.dialog-footer button:hover{color:var(--accent)}
-body.modal-open{overflow:hidden}
-@media(max-width:900px){.wrap{width:calc(100% - 48px)}.hero{gap:28px;min-height:auto;padding:65px 0}.hero h1{font-size:clamp(54px,9vw,85px)}.mat{padding:17px}.gallery{gap:15px}.exhibit .mat{padding:10px}.exhibit-label{padding:13px}.about-layout{gap:35px}.nav-items{gap:20px}}
-@media(max-width:650px){.wrap{width:calc(100% - 34px)}nav{height:auto;min-height:69px;gap:9px}.brand-text{font-size:12px}.brand-text small{display:none}.brand-mark{width:30px;height:30px;font-size:19px}.nav-items{gap:13px;font-size:11px}.nav-items a:last-of-type{display:none}.light-switch{font-size:0;padding:7px 9px}.moon{font-size:17px}.hero{display:block;padding:45px 0 44px}.hero h1{font-size:clamp(60px,13vw,92px);margin-bottom:18px}.hero-intro{font-size:16px}.hero-note{margin-top:22px}.feature-stage{margin-top:28px}.caption{margin-top:18px}.caption h2{font-size:24px}.carousel-controls{gap:5px}.arrow-btn{height:33px;width:33px}.section{padding:40px 0 44px}.section-heading{align-items:start;flex-direction:column;gap:12px;margin-bottom:20px}.gallery{grid-template-columns:1fr;gap:27px}.exhibit{gap:12px}.exhibit .mat{padding:15px}.exhibit-label{min-height:0;padding:17px}.gallery-footer{align-items:start;flex-direction:column;gap:10px}.about-layout{display:grid;grid-template-columns:1fr;gap:35px}.curator-copy p:not(.overline){font-size:16px}.interests{grid-template-columns:1fr;gap:24px}.dialog-inner{grid-template-columns:1fr;gap:20px;padding:17px}.dialog-art-wrap{position:static}.dialog-art-wrap .mat{padding:12px}.dialog-header,.dialog-footer{padding:12px 17px}.dialog-content h2{font-size:34px}.panel{min-height:0}.dialog-tab{font-size:11px}.dialog-tabs{gap:17px}.contact-section{padding:36px 0}.contact-section h2{font-size:40px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.045em;line-height:1.05}
+h1{font-size:clamp(52px,7.8vw,106px);margin-bottom:18px}
+h1 span{color:var(--green)}
+.lede{max-width:630px;line-height:1.65;font-size:clamp(18px,2.2vw,23px);color:#464d46;letter-spacing:-.025em}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:29px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:20px;border-radius:4px;padding:12px 18px;font-size:14px;font-weight:650;border:1px solid var(--green);min-height:48px}
+.btn-primary{background:var(--green);color:white}.btn-primary:hover{background:#183829;color:white}
+.btn-outline{color:var(--green)}.btn-outline:hover{background:var(--mint)}
+.hero-panel{background:#e7ece2;min-height:390px;border-radius:5px;position:relative;isolation:isolate;overflow:hidden;padding:30px;display:flex;flex-direction:column;justify-content:space-between}
+.hero-panel:before,.hero-panel:after{content:"";position:absolute;z-index:-1;width:290px;height:290px;border:1px solid #b7c8b9;border-radius:50%;right:-80px;top:-65px;box-shadow:0 0 0 25px #e7ece2,0 0 0 26px #b7c8b9,0 0 0 52px #e7ece2,0 0 0 53px #b7c8b9}
+.hero-panel:after{width:230px;height:230px;top:auto;right:auto;bottom:-110px;left:-105px}
+.panel-initials{font:400 clamp(68px,10vw,130px)/1 Georgia,serif;letter-spacing:-.12em;color:var(--green);align-self:center;margin:36px 12px 34px 0}
+.panel-caption{border-top:1px solid #b7c8b9;padding-top:18px;font-size:13px;color:var(--green);line-height:1.5;display:flex;flex-direction:column;gap:3px}
+.panel-caption strong{font-size:18px;letter-spacing:-.035em}
+section.block{border-top:1px solid var(--line);padding:62px 0 70px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.section-head h2{font-size:clamp(36px,5vw,58px)}
+.section-head p{color:var(--muted);max-width:370px;font-size:15px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filter{border:1px solid var(--line);padding:7px 14px;font-size:13px;border-radius:20px;color:var(--muted);background:transparent}
+.filter:hover,.filter[aria-pressed="true"]{border-color:var(--green);color:white;background:var(--green)}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.project{display:flex;flex-direction:column;border:1px solid var(--line);background:#fff;border-radius:6px;overflow:hidden;min-width:0;transition:border-color .2s,transform .2s}
+.project:hover{border-color:#9eafa0;transform:translateY(-2px)}
+.project[hidden]{display:none}
+.project.featured{grid-column:span 2;display:grid;grid-template-columns:1.04fr 1fr}
+.project.featured[hidden]{display:none}
+.art{min-height:208px;padding:28px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.scan{background:#dbe6df;color:var(--green);min-height:290px}
+.scan-layout{width:100%;max-width:394px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.scan-cell{border:1px solid #b1c3b5;background:#edf2eb;padding:14px;min-height:94px;border-radius:3px}
+.scan-cell b{font-size:12px;letter-spacing:.02em;display:block;margin-bottom:10px}
+.scan-cell span{display:block;height:5px;background:#b1c3b5;border-radius:9px;margin-top:7px}
+.scan-cell span:nth-child(3){width:78%}
+.scan-cell span:nth-child(4){width:52%}
+.scan-cell.dark{background:var(--green);color:white;border-color:var(--green)}
+.scan-cell.dark span{background:#8eae9d}
+.scan-title{grid-column:span 2;font:400 26px Georgia,serif;margin-bottom:4px}
+.flow{background:#dce7d1;color:#215142}
+.flow-path{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;align-items:center;width:100%}
+.node{display:grid;place-items:center;min-width:65px;min-height:72px;border:1px solid #99ad92;background:#edf2e6;border-radius:3px;padding:8px;font-size:12px;text-align:center;font-weight:650}
+.node:last-child{background:#294c3c;color:white;border-color:#294c3c}
+.flow-arrow{color:#526c50}
+.wildfire{background:#f3e2d5;display:flex;color:#7e4134}
+.map{width:100%;height:154px;border:1px solid #d5b2a3;border-radius:3px;position:relative;overflow:hidden;background:repeating-linear-gradient(125deg,transparent 0 35px,#e3c5b7 36px 38px,transparent 39px 63px),repeating-linear-gradient(26deg,#f7ede5 0 31px,#d7b9a8 32px 33px,#f7ede5 34px 62px)}
+.hotspot{position:absolute;width:14px;height:14px;border:3px solid #fff;border-radius:50%;background:#af4f37;box-shadow:0 0 0 10px #af4f3735}
+.hotspot:nth-child(1){top:32%;left:25%}.hotspot:nth-child(2){top:62%;left:50%}.hotspot:nth-child(3){top:24%;left:75%}
+.map-label{position:absolute;right:10px;bottom:10px;background:#fff9f3;padding:4px 9px;font-size:11px;font-weight:650;border-radius:2px}
+.project-copy{padding:27px 29px;display:flex;flex-direction:column;gap:12px;flex:1}
+.kicker{font-size:12px;color:var(--green);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.project h3{font-size:25px;letter-spacing:-.04em;line-height:1.17}
+.project p{font-size:15px;color:var(--muted);line-height:1.65}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
+.tags span{background:#edf1eb;border:1px solid #e5eae3;padding:4px 9px;border-radius:3px;font-size:11px;font-weight:600;color:#425d48}
+.project-links{display:flex;flex-wrap:wrap;gap:18px;margin-top:auto;padding-top:9px;font-size:13px;font-weight:700;color:var(--green)}
+.project-links a{text-decoration:underline;text-decoration-color:#b7c4b6;text-underline-offset:5px}
+.more-link{margin-top:23px;display:inline-block;color:var(--green);font-size:14px;font-weight:700;border-bottom:1px solid #a2b19f}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:66px}
+.about-grid p{font-size:18px;line-height:1.8;color:#4e574f;max-width:645px}
+.info-list{display:flex;flex-direction:column;gap:0}
+.info-row{border-top:1px solid var(--line);display:grid;grid-template-columns:105px 1fr;gap:18px;padding:18px 0}
+.info-row:last-child{border-bottom:1px solid var(--line)}
+.info-row dt{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:650}
+.info-row dd{margin:0;font-size:15px;font-weight:600;line-height:1.55}
+.info-row small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:4px}
+.focus-list{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:28px}
+.focus-item{border-top:2px solid var(--green);background:var(--mint);padding:23px;min-height:146px}
+.focus-item h3{font-size:18px;letter-spacing:-.025em;margin-bottom:8px}
+.focus-item p{font-size:14px;color:#4d6252}
+.contact{background:var(--green);color:#fff;padding:56px 0}
+.contact-inner{display:flex;justify-content:space-between;align-items:center;gap:35px;flex-wrap:wrap}
+.contact h2{font-size:clamp(36px,5vw,58px);margin-bottom:10px}
+.contact p{color:#d7e6d9;font-size:16px}
+.contact .actions{margin:0}.contact .btn{border-color:#b6cbbd;color:#fff}.contact .btn:hover{background:white;color:var(--green)}
+footer{padding:24px 0;color:var(--muted);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:820px){.wrap{width:calc(100% - 44px)}.hero{gap:32px;padding:70px 0 58px;grid-template-columns:1.3fr .8fr}.hero-panel{min-height:310px;padding:22px}.panel-initials{margin:20px 6px}.about-grid{gap:34px}.navlinks{gap:16px}.section-head{align-items:flex-start;flex-direction:column;gap:10px}.project-copy{padding:22px}}
+@media(max-width:600px){.wrap{width:calc(100% - 36px)}nav{height:66px;gap:10px}.wordmark{font-size:12px}.mark{width:30px;height:30px}.navlinks{gap:12px;font-size:12px}.navlinks a:nth-child(3){display:none}.hero{display:block;padding:55px 0 38px}.hero-panel{margin-top:30px;min-height:220px}.panel-initials{font-size:88px;margin:4px 8px 12px}.hero-panel:before{right:-50px;top:-120px}.panel-caption{padding-top:12px}.lede{font-size:19px}section.block{padding:42px 0 48px}.projects,.project.featured,.about-grid,.focus-list{display:grid;grid-template-columns:1fr;gap:14px}.project.featured{grid-column:span 1}.art,.scan{min-height:180px;padding:22px}.scan-layout{max-width:100%}.scan-cell{min-height:70px;padding:10px}.scan-cell b{margin-bottom:6px}.scan-cell span{height:4px;margin-top:5px}.scan-title{font-size:23px}.project h3{font-size:23px}.about-grid p{font-size:16px;line-height:1.7}.focus-item{min-height:auto}.contact{padding:41px 0}h1{font-size:clamp(55px,13vw,74px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><nav class="wrap" aria-label="Main navigation">
-<a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">R</span><span class="brand-text">Ranya Alkhleef<small>The Studio</small></span></a>
-<div class="nav-items"><a href="#exhibits">Exhibits</a><a href="#curator">The curator</a><a href="#contact">Contact</a><button class="light-switch" id="lightSwitch" aria-pressed="false" type="button"><span class="moon" aria-hidden="true">◐</span><span id="lightLabel">Dim the lights</span></button></div>
-</nav></header>
+<header><nav class="wrap" aria-label="Main navigation"><a href="#top" class="wordmark"><span class="mark" aria-hidden="true">RA</span>Ranya Alkhleef</a><div class="navlinks"><a href="#work">Work</a><a href="#about">About</a><a href="#focus">Research interests</a><a href="#contact">Connect</a></div></nav></header>
 <main id="top">
-<section class="wrap hero" aria-label="Welcome to the studio">
-<div><p class="overline">A portfolio by Ranya Alkhleef</p><h1>Science,<br>software<br>&amp; <em>curiosity.</em></h1>
-<p class="hero-intro">Welcome to my digital studio. I'm a software engineer with a love for healthcare, research, and building things that solve real problems.</p>
-<div class="action-row"><a class="primary" href="#exhibits">Enter the gallery <span aria-hidden="true">↓</span></a><button class="secondary" id="tourStart" type="button">Take the exhibition tour <span aria-hidden="true">→</span></button></div>
-<p class="hero-note">UC Irvine · B.S. Software Engineering · San Diego, CA</p>
+<div class="wrap hero">
+  <div><p class="eyebrow">Software Engineering · Healthcare</p>
+    <h1>Hi, I'm<br><span>Ranya.</span></h1>
+    <p class="lede">I build software and explore how engineering can improve healthcare, research workflows, and the systems that support patient care.</p>
+    <div class="actions"><a class="btn btn-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="btn btn-outline" href="https://github.com/ralkhleef">GitHub <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <aside class="hero-panel" aria-label="Education and professional focus">
+    <span class="kicker">San Diego, California</span>
+    <span class="panel-initials" aria-hidden="true">RA</span>
+    <div class="panel-caption"><strong>University of California, Irvine</strong><span>B.S. Software Engineering · 2026</span></div>
+  </aside>
 </div>
-<div class="feature-stage">
-<button type="button" id="featureOpen" class="feature-art" aria-label="Open featured exhibit"><div class="frame"><div class="mat"><canvas id="featuredArt" class="art" width="900" height="600" role="img" aria-label="Original conceptual medical imaging illustration"></canvas></div></div></button>
-<div class="caption"><div aria-live="polite"><span class="eyebrow">Featured exhibit</span><h2 id="featureTitle">OSIPI Perfusion MRI Pipeline</h2><p id="featureMeta">Medical imaging · GSoC 2026</p></div><div class="carousel-controls"><button id="featuredPrev" type="button" class="arrow-btn" aria-label="Previous featured exhibit">←</button><span class="counter" id="carouselCount">1 / 3</span><button id="featuredNext" type="button" class="arrow-btn" aria-label="Next featured exhibit">→</button></div></div>
-</div>
+<section id="work" class="wrap block">
+  <div class="section-head"><h2>Selected work</h2><p>A collection of research tools, data pipelines, and software projects I've worked on.</p></div>
+  <div class="filters" aria-label="Filter projects"><button type="button" class="filter" data-filter="all" aria-pressed="true">All projects</button><button type="button" class="filter" data-filter="healthcare" aria-pressed="false">Healthcare &amp; research</button><button type="button" class="filter" data-filter="engineering" aria-pressed="false">Engineering</button></div>
+  <div class="projects">
+    <article class="project featured" data-category="healthcare">
+      <div class="art scan" aria-label="Conceptual diagram of the MRI submission review workflow"><div class="scan-layout"><p class="scan-title">Perfusion MRI</p><div class="scan-cell"><b>01 · Upload</b><span></span><span></span><span></span></div><div class="scan-cell"><b>02 · Validate</b><span></span><span></span><span></span></div><div class="scan-cell dark"><b>03 · Quality control</b><span></span><span></span><span></span></div><div class="scan-cell"><b>04 · Export</b><span></span><span></span><span></span></div></div></div>
+      <div class="project-copy"><div class="kicker">Google Summer of Code · OSIPI</div><h3>OSIPI Perfusion MRI Pipeline</h3><p>A web-based workflow for reviewing DCE, ASL, and DSC perfusion MRI challenge submissions, with validation, containerized execution, quality control, previews, and structured exports.</p><div class="tags"><span>Python</span><span>Docker</span><span>Medical imaging</span><span>Data validation</span></div><div class="project-links"><a href="https://github.com/ralkhleef/osipi-perfusion-pipeline">Source code ↗</a><a href="https://ralkhleef.github.io/osipi-perfusion-pipeline/">Documentation ↗</a></div></div>
+    </article>
+    <article class="project" data-category="engineering">
+      <div class="art flow" aria-label="Conceptual data pipeline"><div class="flow-path"><div class="node">Camera<br>images</div><span class="flow-arrow" aria-hidden="true">→</span><div class="node">Index &amp;<br>process</div><span class="flow-arrow" aria-hidden="true">→</span><div class="node">ML<br>inference</div><span class="flow-arrow" aria-hidden="true">→</span><div class="node">Review<br>&amp; export</div></div></div>
+      <div class="project-copy"><div class="kicker">UC Irvine · Capstone</div><h3>UCI Nature</h3><p>An automated pipeline designed to process a backlog of 100,000+ wildlife camera images through metadata extraction, duplicate detection, and machine learning classification.</p><div class="tags"><span>Python</span><span>Machine learning</span><span>FastAPI</span><span>Google Drive</span></div><div class="project-links"><a href="https://github.com/ralkhleef/UCI-NATURE">Source code ↗</a><a href="https://uci-nature-data-pipeline.github.io/UCI-NATURE-docs/">Documentation ↗</a></div></div>
+    </article>
+    <article class="project" data-category="engineering">
+      <div class="art wildfire" aria-label="Conceptual visualization of wildfire map alert locations"><div class="map"><i class="hotspot"></i><i class="hotspot"></i><i class="hotspot"></i><span class="map-label">Illustrative alert map</span></div></div>
+      <div class="project-copy"><div class="kicker">Full-stack application</div><h3>Wildfire Tracker</h3><p>A wildfire monitoring app combining official fire data, thermal detections, weather alerts, saved locations, and evacuation resources in a map-based interface.</p><div class="tags"><span>React</span><span>Express</span><span>PostgreSQL</span><span>External APIs</span></div><div class="project-links"><a href="https://github.com/ralkhleef/WILDFIRE-TRACKER">Source code ↗</a></div></div>
+    </article>
+  </div>
+  <a class="more-link" href="https://github.com/ralkhleef?tab=repositories">See more on GitHub ↗</a>
 </section>
-<section id="exhibits" class="wrap section">
-<div class="section-heading"><div><p class="overline">The collection</p><h2>The gallery</h2></div><p>Explore a selection of my software and research projects. Select an exhibit to discover the story, workflow, and tools behind it.</p></div>
-<div class="gallery-tools" aria-label="Filter exhibits"><button type="button" class="filter" data-filter="all" aria-pressed="true">All exhibits</button><button type="button" class="filter" data-filter="healthcare" aria-pressed="false">Healthcare &amp; research</button><button type="button" class="filter" data-filter="engineering" aria-pressed="false">Engineering</button></div>
-<div class="gallery" id="gallery"></div>
-<div class="gallery-footer"><span id="exhibitCount" aria-live="polite">3 exhibits</span><a class="text-link" href="https://github.com/ralkhleef?tab=repositories">Explore my GitHub archive ↗</a></div>
+<section id="about" class="wrap block">
+  <div class="section-head"><h2>About me</h2></div>
+  <div class="about-grid">
+    <p>I'm a UC Irvine software engineering graduate with hands-on experience in healthcare. I enjoy connecting the technical and clinical sides of medicine through thoughtful, reliable software. My interests include cardiovascular physiology, perfusion, medical imaging, and healthcare technology.</p>
+    <dl class="info-list"><div class="info-row"><dt>Education</dt><dd>University of California, Irvine<small>B.S. in Software Engineering · 2026</small></dd></div><div class="info-row"><dt>Experience</dt><dd>Clinical healthcare &amp; software development<small>Medical assisting, patient care, and engineering projects</small></dd></div><div class="info-row"><dt>Based in</dt><dd>San Diego, California</dd></div></dl>
+  </div>
 </section>
-<section id="curator" class="wrap section">
-<div class="about-layout">
-<div class="curator-copy"><p class="overline">Behind the collection</p><h2>A note from<br>the curator.</h2><p>I'm Ranya, a UC Irvine software engineering graduate with a background in clinical healthcare. I’m fascinated by the intersection of medicine and technology, especially the cardiovascular systems that support patient care.</p><p>My work combines engineering, curiosity, and a desire to make health and research tools more reliable and useful. This studio is a growing collection of what I've learned and made.</p><div class="signature">Ranya</div></div>
-<div><p class="index-title">My journey · select a milestone</p><div class="timeline">
-<details class="milestone" open><summary><span class="date">2026</span><span>Google Summer of Code · OSIPI</span></summary><p>Worked on a reproducible workflow for reviewing and evaluating perfusion MRI submissions, linking scientific research with software engineering.</p></details>
-<details class="milestone"><summary><span class="date">June 2026</span><span>University of California, Irvine</span></summary><p>Completed my B.S. in Software Engineering. My capstone work involved a machine-learning pipeline to process wildlife camera imagery.</p></details>
-<details class="milestone"><summary><span class="date">Experience</span><span>Clinical healthcare</span></summary><p>Hands-on experience in medical assisting and patient care has shaped my interest in building dependable software for clinical environments.</p></details>
-<details class="milestone"><summary><span class="date">Current focus</span><span>Cardiovascular research &amp; technology</span></summary><p>Exploring perfusion, physiological data quality, medical imaging, and the engineering of cardiovascular care.</p></details>
-</div></div>
-</div>
+<section id="focus" class="wrap block">
+  <div class="section-head"><h2>Research interests</h2><p>Areas I'm exploring as I continue to develop my engineering and clinical experience.</p></div>
+  <div class="focus-list"><div class="focus-item"><h3>Cardiovascular systems</h3><p>Perfusion, physiological monitoring, and the engineering of cardiovascular care.</p></div><div class="focus-item"><h3>Medical imaging</h3><p>Quantitative imaging, reproducible analysis, and research data quality.</p></div><div class="focus-item"><h3>Healthcare technology</h3><p>Reliable clinical workflows, data-driven tools, and patient-centered design.</p></div></div>
 </section>
-<section id="interests" class="wrap section">
-<div class="section-heading"><div><p class="overline">A growing practice</p><h2>Research interests</h2></div></div>
-<div class="interests"><article class="interest"><h3>Cardiovascular systems</h3><p>Physiological monitoring, perfusion, and the engineering of cardiovascular care.</p></article><article class="interest"><h3>Medical imaging</h3><p>Quantitative imaging, reproducible research, and physiological data quality.</p></article><article class="interest"><h3>Healthcare technology</h3><p>Reliable clinical systems, data-oriented tools, and patient-centered design.</p></article></div>
-</section>
-<section class="contact-section" id="contact"><div class="wrap"><div><h2>Let's connect.</h2><p>Interested in engineering, research, or healthcare collaboration? I'd love to connect.</p></div><div class="contact-actions"><a href="https://www.linkedin.com/in/ralkhleef/">LinkedIn ↗</a><a href="https://github.com/ralkhleef">GitHub ↗</a></div></div></section>
+<section id="contact" class="contact"><div class="wrap contact-inner"><div><h2>Let's connect.</h2><p>I'm interested in healthcare technology, research, and engineering collaboration.</p></div><div class="actions"><a class="btn" href="https://www.linkedin.com/in/ralkhleef/">LinkedIn ↗</a><a class="btn" href="https://github.com/ralkhleef">GitHub ↗</a></div></div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Ranya Alkhleef · Original conceptual exhibit illustrations, not scientific or clinical data.</span><a href="#top">Return to entrance ↑</a></div></footer>
-<dialog id="exhibitDialog" aria-labelledby="dialogTitle">
-<div class="dialog-header"><p class="overline" id="dialogIndex">Exhibit 1 of 3</p><button class="close" id="dialogClose" type="button" aria-label="Close exhibit">×</button></div>
-<div class="dialog-inner">
-<div class="dialog-art-wrap"><div class="frame"><div class="mat"><canvas id="dialogArt" class="art" width="900" height="600" role="img" aria-label="Conceptual exhibit illustration"></canvas></div></div><p class="caption-note" id="artCaption"></p></div>
-<div class="dialog-content"><p class="category" id="dialogCategory"></p><h2 id="dialogTitle"></h2><p class="summary" id="dialogSummary"></p>
-<div class="dialog-tabs" role="tablist" aria-label="Exhibit details"><button role="tab" class="dialog-tab" id="storyTab" aria-selected="true" aria-controls="detailPanel" type="button" data-section="story">Curator's notes</button><button role="tab" class="dialog-tab" id="workflowTab" aria-selected="false" aria-controls="detailPanel" type="button" data-section="workflow">Workflow</button><button role="tab" class="dialog-tab" id="toolsTab" aria-selected="false" aria-controls="detailPanel" type="button" data-section="tools">Tools &amp; methods</button></div>
-<div class="panel" id="detailPanel" role="tabpanel" aria-labelledby="storyTab" tabindex="0"></div>
-<div class="link-row" id="dialogLinks"></div>
-</div></div>
-<div class="dialog-footer"><button type="button" id="dialogPrev">← Previous exhibit</button><span class="counter" id="dialogCount"></span><button type="button" id="dialogNext">Next exhibit →</button></div>
-</dialog>
+<footer><div class="wrap"><span>© 2026 Ranya Alkhleef</span><a href="#top">Back to top ↑</a></div></footer>
 <script>
-const projects=[
- {id:'perfusion',category:'healthcare',label:'Medical imaging · GSoC 2026',title:'OSIPI Perfusion MRI Pipeline',summary:'A review workflow for DCE, ASL, and DSC perfusion MRI challenge submissions.',artCaption:'Conceptual art: layered perfusion-inspired fields evoke the process of studying and comparing quantitative imaging maps. Not actual MRI or patient data.',why:'Perfusion imaging challenge submissions can arrive as different kinds of files, maps, and runnable packages. A configurable local workflow helps reviewers organize these inputs consistently and inspect outputs without moving reference assets off their computer.',approach:'The pipeline imports submissions, validates challenge-specific structure, executes participant code in Docker when needed, and provides QC, previews and structured exports. Reference comparisons and ROI statistics appear when compatible assets are available; official challenge ranking is not configured.',tech:['Python','Docker','DCE / ASL / DSC','Data validation','Quality control','Structured reporting'],toolNotes:'The review process supports result-only and reproducible submissions. It can export PDF, HTML, CSV, and JSON results.',steps:[['Upload','Import a ZIP, folders or files, a public GitHub repository, or a Zenodo record.'],['Review','Detect the submission type, challenge, map types, and indexed files.'],['Validate','Check map readability, dimensions, required files, and challenge structure.'],['Run','Execute reproducible submissions in Docker when needed; use existing maps for result-only submissions.'],['QC','Review quality checks, previews, and compatible reference or ROI analysis.'],['Export','Produce structured reports and result tables for review.']],links:[['Source code ↗','https://github.com/ralkhleef/osipi-perfusion-pipeline'],['Documentation ↗','https://ralkhleef.github.io/osipi-perfusion-pipeline/']]},
- {id:'nature',category:'engineering',label:'Data pipeline · UC Irvine capstone',title:'UCI Nature',summary:'An automated pipeline for organizing and classifying a backlog of 100,000+ wildlife camera images.',artCaption:'Conceptual art: layered woodland silhouettes and specimen-like image windows evoke the wildlife camera review process. Not actual UCI camera captures.',why:'Wildlife camera images can accumulate much faster than interns can review them individually. The project addresses a backlog of more than 100,000 images without relying on a funded cloud service.',approach:'An automated pipeline indexes and retrieves images, extracts metadata, checks for duplicates, runs ML inference, and exports structured outputs. A web interface supports local processing and selected Google Drive folders.',tech:['Python','SpeciesNet','FastAPI','Google Drive','Image classification','EXIF metadata'],toolNotes:'The pipeline includes resumable downloads, retry logic, inference error logging, and review/export functionality.',steps:[['Index','Recursively index camera imagery stored in Google Drive.'],['Download','Retrieve images with resumable downloads and retry logic.'],['Manifest','Create a consistent image manifest and extract EXIF metadata.'],['Classify','Run machine learning inference to identify blank images and images containing animals.'],['Review','Inspect classified images, validation results, and inference errors.'],['Export','Generate structured CSV outputs organized by camera.']],links:[['Source code ↗','https://github.com/ralkhleef/UCI-NATURE'],['Documentation ↗','https://uci-nature-data-pipeline.github.io/UCI-NATURE-docs/']]},
- {id:'wildfire',category:'engineering',label:'Full-stack software · Application',title:'Wildfire Tracker',summary:'A map-based application that combines wildfire information, alerts, saved locations, and evacuation resources.',artCaption:'Conceptual art: abstract topographic contours and warm-toned markers represent geospatial data exploration. Not an operational wildfire map.',why:'Wildfire information comes from multiple sources. A map-centered application can bring fire records, thermal detections, and weather alerts together with location-aware tools and resources.',approach:'The application combines a React frontend with an Express backend and PostgreSQL storage. It integrates official CAL FIRE data, NASA thermal detections, and NWS weather alerts, and lets users save locations and set alert preferences.',tech:['React','Vite','Node.js','Express','PostgreSQL','Prisma','Google Maps','External APIs'],toolNotes:'The architecture includes a frontend, API gateway, backend services, database, and external data APIs. This is a portfolio software project, not a substitute for official emergency warnings.',steps:[['Explore','Open a map-centered view of fire and weather information.'],['Collect','Retrieve data from configured fire, thermal detection, and weather APIs.'],['Process','Use backend services to combine data and support user tools.'],['Personalize','Save monitored locations and modify alert preferences.'],['Resources','Access evacuation and preparedness information.']],links:[['Source code ↗','https://github.com/ralkhleef/WILDFIRE-TRACKER']]}
-];
-const $=id=>document.getElementById(id);
-let featured=0,opened=0,activeFilter='all',currentTab='story',lastFocus=null;
-function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}}
-function canvasBase(c,id){
- const ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);const r=rng(id==='perfusion'?42:id==='nature'?103:327);
- const fill=(color,x=0,y=0,ww=w,hh=h)=>{ctx.fillStyle=color;ctx.fillRect(x,y,ww,hh)};
- const line=(color,points,weight=1)=>{ctx.strokeStyle=color;ctx.lineWidth=weight;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke()};
- if(id==='perfusion'){
-  fill('#201f2c');
-  const grad=ctx.createRadialGradient(w*.5,h*.47,18,w*.5,h*.47,h*.72);grad.addColorStop(0,'#835154');grad.addColorStop(.45,'#483344');grad.addColorStop(1,'#171b2b');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
-  ctx.save();ctx.translate(w*.5,h*.5);
-  for(let row=0;row<11;row++)for(let col=0;col<16;col++){ctx.fillStyle='rgba(242,220,187,.075)';ctx.fillRect((col-8)*56,(row-5.5)*56,1,56);ctx.fillRect((col-8)*56,(row-5.5)*56,56,1)}
-  const palette=['#372b47','#69405b','#a7525f','#d17b61','#e6a16b','#f0bd7d','#f1d59a'];
-  for(let side of [-1,1]){
-   ctx.save();ctx.scale(side,1);
-   for(let j=0;j<8;j++){ctx.beginPath();let scale=1-j*.092;for(let i=0;i<=180;i++){let t=i*Math.PI/90;let b=1+.075*Math.sin(t*5+0.6)+.038*Math.cos(t*8+j*.4);let x=112+Math.cos(t)*146*scale*b;let y=Math.sin(t)*214*scale*b+4*Math.sin(t*3);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fillStyle=palette[Math.min(j,palette.length-1)];ctx.globalAlpha=j===0?.74:.91;ctx.fill();ctx.strokeStyle='#f5d6a52b';ctx.lineWidth=1.4;ctx.stroke()}
-   ctx.restore();
-  }
-  ctx.restore();
-  for(let i=0;i<1550;i++){ctx.fillStyle=r()<.55?'#f1d6b3':'#120f20';ctx.globalAlpha=.035+r()*.12;let x=r()*w,y=r()*h;ctx.fillRect(x,y,1+r()*2,1+r()*2)}ctx.globalAlpha=1;
-  line('#f4dcb86e',[[38,38],[100,38],[100,39]],1);line('#f4dcb86e',[[38,38],[38,100]],1);line('#f4dcb86e',[[862,562],[800,562]],1);line('#f4dcb86e',[[862,562],[862,500]],1);
-  for(let i=0;i<7;i++)fill(palette[i],w-60,105+i*23,12,21);
- } else if(id==='nature'){
-  fill('#b9b5a0');const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#d1c3a1');g.addColorStop(.55,'#9ca294');g.addColorStop(1,'#34463e');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-  ctx.fillStyle='#e8d4a2';ctx.beginPath();ctx.arc(680,125,72,0,Math.PI*2);ctx.fill();
-  function ridge(y,color,ampl){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(0,h);for(let x=0;x<=w+18;x+=18){const yy=y+ampl*(Math.sin(x*.012)+.5*Math.sin(x*.031+2))+r()*8;ctx.lineTo(x,yy)}ctx.lineTo(w,h);ctx.closePath();ctx.fill()}
-  ridge(300,'#8c9581',35);ridge(380,'#697b6a',49);ridge(465,'#4e6558',52);
-  function tree(x,y,hh,color){ctx.fillStyle=color;ctx.fillRect(x-2,y-hh*.9,4,hh*.91);for(let k=0;k<4;k++){const yy=y-hh*.9+hh*.15*k,spread=hh*(.11+k*.035);ctx.beginPath();ctx.moveTo(x,yy-hh*.10);ctx.lineTo(x-spread,yy+hh*.31);ctx.lineTo(x+spread,yy+hh*.31);ctx.closePath();ctx.fill()}}
-  for(let n=0;n<55;n++){let x=r()*w,hh=40+r()*100;tree(x,430+r()*67,hh,'#405a4e')}
-  for(let n=0;n<43;n++){let x=r()*w,hh=80+r()*130;tree(x,515+r()*95,hh,'#2e463c')}
-  // Small conceptual trail-camera view markers.
-  const corners=[[100,78],[800,78],[100,522],[800,522]];for(let [x,y] of corners){let sx=x<450?1:-1,sy=y<300?1:-1;line('#f5e5bfc0',[[x+sx*52,y],[x,y],[x,y+sy*52]],3)}
-  ctx.strokeStyle='#e9dcb275';ctx.strokeRect(355,241,190,118);
-  for(let n=0;n<1800;n++){ctx.globalAlpha=.03+r()*.11;fill(r()<.5?'#e8d4b0':'#2b3d31',r()*w,r()*h,1+r()*2,1+r()*2)}ctx.globalAlpha=1;
- } else {
-  fill('#d5c1a5');const bg=ctx.createLinearGradient(0,h,w,0);bg.addColorStop(0,'#a97f5a');bg.addColorStop(.53,'#e2cdae');bg.addColorStop(1,'#ece2cd');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
-  const cx=480,cy=320;for(let j=0;j<24;j++){ctx.beginPath();for(let i=0;i<=360;i++){let t=i*Math.PI/180,rad=22+j*19;let warp=1+.25*Math.sin(t*3+.4)+.12*Math.cos(t*5+j*.08);let x=cx+Math.cos(t)*rad*warp*1.35+35*Math.sin(j*.22),y=cy+Math.sin(t)*rad*warp*.82+25*Math.cos(j*.2);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.strokeStyle=j%5===0?'#7b554c9c':'#996c535a';ctx.lineWidth=j%5===0?2.2:1;ctx.stroke()}
-  for(let i=0;i<8;i++){let x=190+r()*525,y=100+r()*390;ctx.strokeStyle='#a14439';ctx.lineWidth=2.2;ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#a14439';ctx.beginPath();ctx.arc(x,y,5.7,0,Math.PI*2);ctx.fill();line('#8d3e36a8',[[x+13,y],[x+40,y]],1.6)}
-  for(let x=65;x<w;x+=90)line('#755b4f22',[[x,0],[x,h]],1);for(let y=65;y<h;y+=90)line('#755b4f22',[[0,y],[w,y]],1);
-  for(let n=0;n<1900;n++){ctx.globalAlpha=.035+r()*.12;fill(r()<.55?'#eee0c3':'#70503f',r()*w,r()*h,1+r()*2,1+r()*2)}ctx.globalAlpha=1;
- }
- // Thin printed artwork border.
- ctx.strokeStyle='#e4d6b76b';ctx.lineWidth=2;ctx.strokeRect(15,15,w-30,h-30);
-}
-function esc(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
-function cycle(index,delta){return(index+delta+projects.length)%projects.length}
-function updateFeatured(){
- const p=projects[featured];$('featureTitle').textContent=p.title;$('featureMeta').textContent=p.label;$('carouselCount').textContent=(featured+1)+' / '+projects.length;$('featureOpen').setAttribute('aria-label','Open exhibit: '+p.title);$('featuredArt').setAttribute('aria-label',p.artCaption);canvasBase($('featuredArt'),p.id)
-}
-function createGallery(){
- $('gallery').innerHTML=projects.map((p,i)=>`<article class="exhibit" data-category="${esc(p.category)}"><button class="art-button" type="button" data-open="${i}" aria-label="Open exhibit: ${esc(p.title)}"><div class="frame"><div class="mat"><canvas class="art" width="900" height="600" id="art-${i}" role="img" aria-label="${esc(p.artCaption)}"></canvas></div></div></button><div class="exhibit-label"><p class="category">${esc(p.label)}</p><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><button type="button" class="text-link" data-open="${i}">View exhibit <span aria-hidden="true">↗</span></button></div></article>`).join('');
- projects.forEach((p,i)=>canvasBase($('art-'+i),p.id));
- $('gallery').querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openExhibit(Number(b.dataset.open))));
-}
-function setFilter(filter){
- activeFilter=filter;
- document.querySelectorAll('.filter').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
- let count=0;document.querySelectorAll('.exhibit').forEach(a=>{a.hidden=filter!=='all'&&a.dataset.category!==filter;if(!a.hidden)count++});
- $('exhibitCount').textContent=count+' '+(count===1?'exhibit':'exhibits');
-}
-function renderPanel(section){
- currentTab=section;const p=projects[opened];const tabs=[...document.querySelectorAll('.dialog-tab')];tabs.forEach(b=>{let yes=b.dataset.section===section;b.setAttribute('aria-selected',String(yes));b.tabIndex=yes?0:-1});$('detailPanel').setAttribute('aria-labelledby',tabs.find(b=>b.dataset.section===section).id);
- if(section==='story')$('detailPanel').innerHTML=`<h3>Why it matters</h3><p>${esc(p.why)}</p><h3>The approach</h3><p>${esc(p.approach)}</p>`;
- if(section==='tools')$('detailPanel').innerHTML=`<div class="tech-list">${p.tech.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p>${esc(p.toolNotes)}</p>`;
- if(section==='workflow'){
-  $('detailPanel').innerHTML=`<p>Select a stage to explore the workflow.</p><div class="step-list" aria-label="Workflow stages">${p.steps.map((s,i)=>`<button class="step" type="button" data-step="${i}" aria-pressed="${i===0}">${esc(s[0])}</button>`).join('')}</div><div class="step-detail" aria-live="polite"><h3 id="stepTitle"></h3><p id="stepBody"></p></div>`;
-  const select=i=>{$('stepTitle').textContent=p.steps[i][0];$('stepBody').textContent=p.steps[i][1];$('detailPanel').querySelectorAll('.step').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.step)===i)))};
-  $('detailPanel').querySelectorAll('.step').forEach(b=>b.addEventListener('click',()=>select(Number(b.dataset.step))));select(0);
- }
-}
-function setExhibit(i,section='story'){
- opened=i;const p=projects[i];$('dialogIndex').textContent='Exhibit '+(i+1)+' of '+projects.length;$('dialogCount').textContent=(i+1)+' / '+projects.length;$('dialogCategory').textContent=p.label;$('dialogTitle').textContent=p.title;$('dialogSummary').textContent=p.summary;$('artCaption').textContent=p.artCaption;$('dialogArt').setAttribute('aria-label',p.artCaption);canvasBase($('dialogArt'),p.id);
- $('dialogLinks').innerHTML=p.links.map(([label,url])=>`<a class="text-link" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`).join('');
- renderPanel(section);$('exhibitDialog').scrollTop=0;
-}
-function openExhibit(i){
- let d=$('exhibitDialog');if(!d.open){lastFocus=document.activeElement;setExhibit(i);d.showModal();document.body.classList.add('modal-open');$('dialogClose').focus()}else setExhibit(i);
-}
-function moveExhibit(delta){setExhibit(cycle(opened,delta));}
-function setLight(value){document.documentElement.dataset.light=value;$('lightSwitch').setAttribute('aria-pressed',String(value==='night'));$('lightLabel').textContent=value==='night'?'Turn on the lights':'Dim the lights';$('lightSwitch').setAttribute('aria-label',$('lightLabel').textContent);try{localStorage.setItem('studio-light',value)}catch(e){}}
-try{if(localStorage.getItem('studio-light')==='night')setLight('night')}catch(e){}
-$('lightSwitch').addEventListener('click',()=>setLight(document.documentElement.dataset.light==='day'?'night':'day'));
-$('featuredPrev').addEventListener('click',()=>{featured=cycle(featured,-1);updateFeatured()});$('featuredNext').addEventListener('click',()=>{featured=cycle(featured,1);updateFeatured()});
-$('featureOpen').addEventListener('click',()=>openExhibit(featured));$('tourStart').addEventListener('click',()=>openExhibit(0));
-$('dialogPrev').addEventListener('click',()=>moveExhibit(-1));$('dialogNext').addEventListener('click',()=>moveExhibit(1));
-$('dialogClose').addEventListener('click',()=>$('exhibitDialog').close());
-$('exhibitDialog').addEventListener('close',()=>{document.body.classList.remove('modal-open');lastFocus?.focus()});
-$('exhibitDialog').addEventListener('click',e=>{if(e.target===$('exhibitDialog')){let r=$('exhibitDialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('exhibitDialog').close()}});
-document.querySelectorAll('.dialog-tab').forEach(b=>{b.addEventListener('click',()=>renderPanel(b.dataset.section));b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();e.stopPropagation();let ts=[...document.querySelectorAll('.dialog-tab')],i=ts.indexOf(b);i=e.key==='Home'?0:e.key==='End'?ts.length-1:(i+(e.key==='ArrowLeft'?-1:1)+ts.length)%ts.length;renderPanel(ts[i].dataset.section);ts[i].focus()})});
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
-document.querySelectorAll('.timeline details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.timeline details').forEach(other=>{if(other!==d)other.open=false})}));
-createGallery();updateFeatured();setFilter('all');
+const filters=document.querySelectorAll('.filter'),projects=document.querySelectorAll('.project');
+filters.forEach(button=>button.addEventListener('click',()=>{
+  filters.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  projects.forEach(project=>{project.hidden=button.dataset.filter!=='all'&&project.dataset.category!==button.dataset.filter;});
+}));
 </script>
 </body>
 </html>
